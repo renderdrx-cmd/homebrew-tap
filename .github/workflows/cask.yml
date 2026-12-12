@@ -19,6 +19,8 @@ jobs:
           tap="$(brew --repository)/Library/Taps/renderdrx-cmd/homebrew-tap"
           mkdir -p "$(dirname "$tap")"
           ln -sfn "$GITHUB_WORKSPACE" "$tap"
+      - name: trust this tap
+        run: brew trust renderdrx-cmd/tap
       - name: style
         run: brew style --cask renderdrx-cmd/tap/saintmeter
       - name: audit
