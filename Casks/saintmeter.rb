@@ -11,7 +11,7 @@ cask "saintmeter" do
   desc "Loudness meter for LUFS, true peak and loudness range"
   homepage "https://saintmeter.freebuff.site/"
 
-  depends_on macos: :big_sur
+  depends_on :macos
 
   app "saintmeter.app"
 
