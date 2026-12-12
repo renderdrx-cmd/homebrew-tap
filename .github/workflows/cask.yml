@@ -10,7 +10,7 @@ jobs:
   audit:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: ruby syntax
         run: ruby -c Casks/saintmeter.rb
       - name: tap this checkout
