@@ -2,22 +2,43 @@
 
 the homebrew tap for saintMeter, a free loudness meter for windows and mac.
 
+## install
+
 ```sh
+brew install --cask renderdrx-cmd/tap/saintmeter
+```
+
+that is the one line. homebrew trusts the cask you name and installs it, and
+the next `brew upgrade` keeps it new.
+
+if you prefer the tap first:
+
+```sh
+brew tap renderdrx-cmd/tap
+brew trust renderdrx-cmd/tap
 brew install --cask saintmeter
 ```
 
-that installs the dmg for the chip of the mac: `macos-arm64` on apple silicon,
-`macos-x64` on an intel mac. the app goes into `/Applications`.
+homebrew 6 asks for that trust because this is not an official tap.
 
-`brew uninstall --cask saintmeter` removes it. add `--zap` to remove the
-settings in `~/Library/Application Support/saintmeter` too.
+on apple silicon the cask takes `saintmeter-<version>-macos-arm64.dmg`, on an
+intel mac `saintmeter-<version>-macos-x64.dmg`. the app goes into
+`/Applications`.
+
+## remove
+
+```sh
+brew uninstall --cask saintmeter
+```
+
+that removes the app. add `--zap` to remove the settings in
+`~/Library/Application Support/saintmeter` too.
+
+## the warning the first time
 
 the app is signed ad hoc and is not notarized. if macOS says it cannot check
 the developer, right click the app and choose *open* the first time. after that
 a double click is enough.
-
-the cask installs the files of the release at
-<https://github.com/renderdrx-cmd/saintmeter-native/releases>.
 
 ## a new version
 
@@ -32,4 +53,6 @@ the cask installs the files of the release at
 3. set `version` and the two `sha256` values in `Casks/saintmeter.rb`. the url
    takes the version and the chip by itself.
 4. `brew style --fix Casks/saintmeter.rb`, then push. the cask workflow audits
-   the cask and installs it on a mac runner.
+   the cask, then installs and removes it on a mac runner.
+
+the files come from <https://github.com/renderdrx-cmd/saintmeter-native/releases>.
