@@ -24,6 +24,10 @@ jobs:
       - name: style
         run: brew style --cask renderdrx-cmd/tap/saintmeter
       - name: audit
+        env:
+          # the shared runner ip hits the anonymous limit of the github api,
+          # which brew needs for the homepage and the release page.
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: brew audit --cask --online renderdrx-cmd/tap/saintmeter
       - name: install and remove
         run: |
