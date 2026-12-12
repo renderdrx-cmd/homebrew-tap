@@ -1,15 +1,15 @@
 cask "saintmeter" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.0.0"
-  sha256 arm:   "dad644ec469efe3aef174bf0162823e9d6f038fc1dbfd71b0a9c67141e055c5e",
-         intel: "e4d6a25b9bf782b68afba6f89dccf02c2910b83cc1816e03a9c2adc777fd5a46"
+  version "1.0.1"
+  sha256 arm:   "0c44518a2009f753ebd7b56c31c7e3f4c5e451e819f27826eefc8c7c71f03159",
+         intel: "04c3487cf9251105cc3885edf7aebffef40057c578e05eaf651ec87c37623de6"
 
   url "https://github.com/renderdrx-cmd/saintmeter-native/releases/download/v#{version}/saintmeter-#{version}-macos-#{arch}.dmg",
       verified: "github.com/renderdrx-cmd/saintmeter-native/"
   name "saintMeter"
   desc "Loudness meter for LUFS, true peak and loudness range"
-  homepage "https://saintmeter.freebuff.site/"
+  homepage "https://saintmarzi-repos.freebuff.site/saintmeter/"
 
   depends_on :macos
 
